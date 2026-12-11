@@ -1,3 +1,3 @@
-INSERT INTO assets (type, "index", name)
-VALUES (?, ?, ?)
+INSERT INTO assets (type, name)
+VALUES (?, ?)
 RETURNING id;

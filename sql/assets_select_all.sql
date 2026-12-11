@@ -1,2 +1,2 @@
-SELECT type, "index", id, name
+SELECT type, id, name
 FROM assets;

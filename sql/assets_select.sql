@@ -1,4 +1,4 @@
-SELECT id, name
+SELECT id
 FROM assets
 WHERE type = ?
-  AND "index" = ?;
+  AND name = ?;
