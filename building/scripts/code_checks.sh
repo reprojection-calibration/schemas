@@ -7,12 +7,6 @@ cd /temporary
 echo "Checking the shell scripts..."
 find building -iname '*.sh' -print0 | xargs --null shellcheck
 
-echo "Checking VERSION..."
-[[ "$(cat VERSION)" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-    echo "VERSION must contain only a version like 1.2.3."
-    exit 1
-}
-
 echo "Compiling the protobuf files..."
 protoc --proto_path=proto --descriptor_set_out=/dev/null proto/*.proto
 

@@ -24,9 +24,22 @@ jobs:
           cache_scope: code-checks
           target: code-checks-stage
 
+  version-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The version check needs the tags.
+      - uses: ./.github/actions/docker-build
+        with:
+          cache_scope: version-check
+          target: version-check-stage
+
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: code-checks
+    needs:
+      - code-checks
+      - version-check
     runs-on: ubuntu-latest
     permissions:
       contents: write
